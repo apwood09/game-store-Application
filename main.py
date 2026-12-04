@@ -29,26 +29,32 @@ class Card(BaseModel):
     rarity: str
     quanity: int 
 
+# GET method 
+# read home 
 @app.get("/")
 async def home(): 
     return {"message": "app is working!"}
 
+# GET method 
+# read cards 
 @app.get("/cards")
 async def card(): 
     return cards
  
+# POST method 
+# create new card 
 @app.post("/cards")
 async def create_card(new_card: Card): 
     return cards.append(new_card)
 
-# TODO: Add delete method
-# Note: path should include a card id
+# DELETE method 
+# delete care by card id
 @app.delete("/cards/{card_id}")
 def delete_card(card_id: int):
     return {"message": "Card deleted!"}
 
-# TODO: Add put method
-# Note: path should include a card id
+# PUT method 
+# update existing card 
 @app.put("/cards/{card_id}", response_model = Card)
 async def update_card(card_id: int, card: Card):
     update_Card_encoded = jsonable_encoder(card)
