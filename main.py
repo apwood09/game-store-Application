@@ -60,3 +60,49 @@ async def update_card(card_id: int, card: Card):
     update_Card_encoded = jsonable_encoder(card)
     cards[card_id] = update_card_encoded
     return update_Card_encoded
+
+die = [
+    {
+        "dice_id": 111, 
+        "cost": 10.25, 
+        "color": "Multi Gold/Blue",  
+        "category": "D20", 
+        "material": "resin", 
+        "quanity": 16, 
+    }, 
+    {
+        "dice_id": 222, 
+        "cost": 6.15, 
+        "color": "Orange", 
+        "category": "Counter", 
+        "material": "Acrylic", 
+        "quanity": 10, 
+    }, 
+]
+
+class Dice(BaseModel): 
+    dice_id: int 
+    cost: float 
+    color: str
+    category: str 
+    material: str 
+    quanity: int 
+
+# GET method 
+# read die 
+@app.get("/die")
+async def dice(): 
+    return die
+
+# POST method 
+# create new dice 
+@app.post("/die")
+async def create_dice(new_dice: Dice): 
+    return die.append(new_dice)
+
+
+# DELETE method 
+# delete exisitng dice 
+
+# PUT method
+# update existing dice 
