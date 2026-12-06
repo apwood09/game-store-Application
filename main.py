@@ -77,7 +77,7 @@ die = [
         "category": "Counter", 
         "material": "Acrylic", 
         "quanity": 10, 
-    }
+    }, 
 ]
 
 class Dice(BaseModel): 
@@ -93,3 +93,16 @@ class Dice(BaseModel):
 @app.get("/die")
 async def dice(): 
     return die
+
+# POST method 
+# create new dice 
+@app.post("/die")
+async def create_dice(new_dice: Dice): 
+    return die.append(new_dice)
+
+
+# DELETE method 
+# delete exisitng dice 
+
+# PUT method
+# update existing dice 
