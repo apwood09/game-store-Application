@@ -163,9 +163,9 @@ async def create_sleeve(new_sleeve: Sleeve):
 # delete sleeve
 @app.delete("/sleeves/{sleeve_id}")
 async def delete_sleeve(sleeve_id: int): 
-    for sleeve in sleeves: 
+    for i, sleeve in enumerate(sleeves): 
         if sleeve["sleeve_id"] == sleeve_id: 
-            sleeves.remove(sleeve_id)
+            del sleeves[i]
         return {"message": "Sleeve deleted!"}
 
 # PUT 
