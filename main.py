@@ -52,8 +52,11 @@ async def create_card(new_card: Card):
 # DELETE method 
 # delete care by card id
 @app.delete("/cards/{card_id}")
-def delete_card(card_id: int):
-    return {"message": "Card deleted!"}
+async def delete_card(card_id: int):
+    for i, card in enumerate(cards): 
+        if card["card_id"] == card_id: 
+            del cards[i]
+            return {"message": "Card deleted!"}
 
 # PUT method 
 # update existing card 
