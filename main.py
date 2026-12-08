@@ -109,3 +109,9 @@ async def delete_dice(dice_id: int):
 
 # PUT method
 # update existing dice 
+@app.put("/die/{dice_id}")
+async def update_dice(dice_id: int, update: Dice):
+    for dice in die: 
+        if  dice["dice_id"] == dice_id:
+            dice.update(update.model_dump())
+            return dice
