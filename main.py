@@ -4,6 +4,7 @@ from pydantic import BaseModel
 
 cards = [
     {
+        "card_id": 246, 
         "name": "bard merefolk", 
         "cost": 0.45, 
         "mana_cost": "4Bl", 
@@ -11,6 +12,7 @@ cards = [
         "quanity": 8, 
     }, 
      {
+        "card_id": 359, 
         "name":"soldier merefolk", 
         "cost": 0.50, 
         "mana_cost": "2W", 
@@ -55,8 +57,9 @@ def delete_card(card_id: int):
 
 # PUT method 
 # update existing card 
-@app.put("/cards/{card_id}", response_model = Card)
-async def update_card(card_id: int, card: Card):
-    update_Card_encoded = jsonable_encoder(card)
-    cards[card_id] = update_card_encoded
-    return update_Card_encoded
+@app.put("/cards/{card_id}")
+async def update_card(card_id: int, update: Card):
+    for card in cards: 
+        if card["card_id"] == card_id: 
+            card.update(update.model_dump())
+            return card
