@@ -109,7 +109,10 @@ async def create_dice(new_dice: Dice):
 # delete exisitng dice 
 @app.delete("/die/{dice_id}")
 async def delete_dice(dice_id: int): 
-    return {"message": "Die deleted!"}
+    for dice in die: 
+        if dice["dice_id"] == dice_id: 
+            die.remove(dice_id)
+            return {"message": "Die deleted!"}
 
 # PUT method
 # update existing dice 
