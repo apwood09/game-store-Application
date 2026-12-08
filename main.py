@@ -169,7 +169,7 @@ async def delete_sleeve(sleeve_id: int):
         return {"message": "Sleeve deleted!"}
 
 # PUT 
-# update existing sleeve 
+# update existing sleeve dict
 @app.put("/sleeves/{sleeve_id}")
 async def update_sleeves(sleeve_id: int, update: Sleeve): 
     for sleeve in sleeves: 
