@@ -57,19 +57,13 @@ def delete_card(card_id: int):
 
 # PUT method 
 # update existing card 
-<<<<<<< HEAD
+@app.put("/cards/{card_id}", response_model = Card)
 @app.put("/cards/{card_id}")
 async def update_card(card_id: int, update: Card):
     for card in cards: 
         if card["card_id"] == card_id: 
             card.update(update.model_dump())
             return card
-=======
-@app.put("/cards/{card_id}", response_model = Card)
-async def update_card(card_id: int, card: Card):
-    update_Card_encoded = jsonable_encoder(card)
-    cards[card_id] = update_card_encoded
-    return update_Card_encoded
 
 die = [
     {
@@ -125,4 +119,3 @@ async def update_dice(dice_id: int, update: Dice):
         if  dice["dice_id"] == dice_id:
             dice.update(update.model_dump())
             return dice
->>>>>>> 59256c6 (changed cards first card_id: testing purposes)
