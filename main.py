@@ -170,3 +170,9 @@ async def delete_sleeve(sleeve_id: int):
 
 # PUT 
 # update existing sleeve 
+@app.put("/sleeves/{sleeve_id}")
+async def update_sleeves(sleeve_id: int, update: Sleeve): 
+    for sleeve in sleeves: 
+        if sleeve["sleeve_id"] == sleeve_id: 
+            sleeve.update(update.model_dump())
+            return sleeve
