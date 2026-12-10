@@ -2,3 +2,5 @@ fastapi
 uvicorn
 PyYAML
 pydantic
+pytest 
+httpx
