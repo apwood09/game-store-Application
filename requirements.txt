@@ -4,3 +4,4 @@ PyYAML
 pydantic
 pytest 
 httpx
+Jinja2
