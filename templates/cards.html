@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trading Cards | Game Store</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f5f6fa; color: #202437; }
+    main { max-width: 960px; margin: 3rem auto; padding: 0 1.25rem; }
+    h1 { margin-bottom: .35rem; }
+    .intro { color: #60677c; margin-top: 0; }
+    .table-wrap { overflow-x: auto; background: white; border: 1px solid #e1e4ed; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .9rem 1rem; border-bottom: 1px solid #e9ebf1; }
+    th { color: #60677c; font-size: .85rem; }
+    tr:last-child td { border-bottom: 0; }
+    .empty { padding: 1.25rem; color: #60677c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Trading Cards</h1>
+    <p class="intro">Browse the cards currently in stock.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Card</th>
+            <th scope="col">Mana cost</th>
+            <th scope="col">Rarity</th>
+            <th scope="col">Price</th>
+            <th scope="col">In stock</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for card in cards %}
+          <tr>
+            <td>{{ card.name }}</td>
+            <td>{{ card.mana_cost }}</td>
+            <td>{{ card.rarity }}</td>
+            <td>${{ "%.2f"|format(card.cost) }}</td>
+            <td>{{ card.quanity }}</td>
+          </tr>
+          {% else %}
+          <tr><td class="empty" colspan="5">No cards are currently available.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
