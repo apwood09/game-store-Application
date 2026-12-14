@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trading Cards | Game Store</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Trading Cards</h1>
+    <p class="intro">Browse the cards currently in stock.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Card</th>
+            <th scope="col">Mana cost</th>
+            <th scope="col">Rarity</th>
+            <th scope="col">Price</th>
+            <th scope="col">In stock</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for card in cards %}
+          <tr>
+            <td>{{ card.name }}</td>
+            <td>{{ card.mana_cost }}</td>
+            <td>{{ card.rarity }}</td>
+            <td>${{ "%.2f"|format(card.cost) }}</td>
+            <td>{{ card.quanity }}</td>
+          </tr>
+          {% else %}
+          <tr><td class="empty" colspan="5">No cards are currently available.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
