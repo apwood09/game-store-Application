@@ -4,74 +4,19 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel 
 from routers.cards import router as cards_router
+from routers.dice import router as dice_router
 
 app = FastAPI()
 static_dir = Path(__file__).resolve().parent / "static"
 app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+
 app.include_router(cards_router)
+app.include_router(dice_router)
 
 @app.get("/")
 async def home():
     return {"message": "app is working!"}
 
-
-die = [
-    {
-        "dice_id": 333, 
-        "cost": 10.25, 
-        "color": "Multi Gold/Blue",  
-        "category": "D20", 
-        "material": "resin", 
-        "quanity": 16, 
-    }, 
-    {
-        "dice_id": 222, 
-        "cost": 6.15, 
-        "color": "Orange", 
-        "category": "Counter", 
-        "material": "Acrylic", 
-        "quanity": 10, 
-    }, 
-]
-
-class Dice(BaseModel): 
-    dice_id: int 
-    cost: float 
-    color: str
-    category: str 
-    material: str 
-    quanity: int 
-
-# GET method 
-# read die 
-@app.get("/die")
-async def dice(): 
-    return die
-
-# POST method 
-# create new dice 
-@app.post("/die")
-async def create_dice(new_dice: Dice): 
-    return die.append(new_dice)
-
-
-# DELETE method 
-# delete exisitng dice 
-@app.delete("/die/{dice_id}")
-async def delete_dice(dice_id: int): 
-    for i, dice in enumerate(die): 
-        if dice["dice_id"] == dice_id: 
-            del die[i]
-            return {"message": "Die deleted!"}
-
-# PUT method
-# update existing dice 
-@app.put("/die/{dice_id}")
-async def update_dice(dice_id: int, update: Dice):
-    for dice in die: 
-        if  dice["dice_id"] == dice_id:
-            dice.update(update.model_dump())
-            return dice
 
 sleeves = [
     {
