@@ -63,6 +63,8 @@ async def delete_dice(dice_id: int):
             del die[i]
             return {"message": "Die deleted!"}
 
+    raise HTTPException(status_code=404, detail="Die not found")
+
 # PUT method
 # update existing dice 
 @router.put("/{dice_id}", response_model = Dice)
@@ -71,3 +73,5 @@ async def update_dice(dice_id: int, update: Dice):
         if  dice["dice_id"] == dice_id:
             dice.update(update.model_dump())
             return dice
+
+    raise HTTPException(status_code=404, detail="Die not found")
