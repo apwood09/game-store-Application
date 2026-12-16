@@ -59,7 +59,7 @@ async def delete_sleeve(sleeve_id: int):
             del sleeves[i]
             return {"message": "Sleeve deleted!"}
     
-    raise HTTPException(status_code=404, detail="Sleeve not found") # sleeve id not found 
+    raise HTTPException(status_code=404, detail="Sleeve not found") # sleeve ID not found 
 
 # PUT 
 # update existing sleeve dict
@@ -70,4 +70,4 @@ async def update_sleeves(sleeve_id: int, update: Sleeve):
             sleeve.update(update.model_dump())
             return sleeve
     
-    raise HTTPException(status_code=404, detail="Sleeve not found") # sleeve id not found 
+    raise HTTPException(status_code=404, detail="Sleeve not found") # sleeve ID not found 
