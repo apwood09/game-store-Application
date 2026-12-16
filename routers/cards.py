@@ -60,6 +60,8 @@ async def delete_card(card_id: int):
             del cards[i]
             return {"message": "Card deleted!"}
 
+    raise HTTPException(status_code=404, detail="Card not found")
+
 # PUT method 
 # update existing card 
 @router.put("/{card_id}", response_model = Card)
@@ -68,3 +70,5 @@ async def update_card(card_id: int, update: Card):
         if card["card_id"] == card_id: 
             card.update(update.model_dump())
             return card
+    
+    raise HTTPException(status_code=404, detail="Card not found")
