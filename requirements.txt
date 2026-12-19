@@ -5,3 +5,8 @@ pydantic
 pytest 
 httpx
 Jinja2
+sqlmodel
+SQLAlchemy
+psycopg[binary]
+Alembic
+python-dotenv
