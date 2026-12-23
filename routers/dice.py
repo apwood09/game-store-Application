@@ -10,7 +10,7 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
 from database import get_session 
-from models import DieRecord
+from models import Dice as DieRecord
 
 router = APIRouter(prefix="/die", tags=["Die"])
 
@@ -40,7 +40,7 @@ async def die_Page(
 
 # POST method 
 # create new dice 
-@router.post("", response_model=DieRecord, status_code=status.HTTP_201_CREATED)
+@router.post("", response_model=Dice, status_code=status.HTTP_201_CREATED)
 async def create_dice(
     new_dice: Dice, 
     session: Session = Depends(get_session), 
@@ -69,7 +69,7 @@ async def delete_dice(
 
 # PUT method
 # update existing dice 
-@router.put("/{dice_id}", response_model=DieRecord)
+@router.put("/{dice_id}", response_model=Dice)
 async def update_dice(
     dice_id: int, 
     update: Dice, 
